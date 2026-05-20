@@ -1,0 +1,81 @@
+Prompt
+你是一个 Vue 3 前端开发专家。请基于现有的 Vue 3 + TypeScript + Vite 项目（已安装 vue-router），帮我实现一个背单词应用。要求如下：
+技术栈
+- 
+Vue 3 + Composition API (<script setup lang="ts">)
+- 
+TypeScript
+- 
+vue-router
+- 
+不引入 UI 组件库，纯手写样式，使用 cn/pm 风格简洁美观
+数据结构
+每个单词包含以下字段：
+interface Word {
+  id: string
+  word: string
+  partOfSpeech: 'verb' | 'noun'
+  firstLetter: string  // a-z
+  etymology: string    // 词源
+  chineseMeaning: string
+  collocations: { phrase: string; chinese: string }[]       // 常用搭配
+  prepositionalPhrases: { phrase: string; chinese: string }[] // 介词短语
+  examples: { english: string; chinese: string }[]          // 例句
+}
+页面与功能
+1. 首页 —— 选择词性 + 字母
+- 
+顶部：选择词性（动词/名词），使用两个按钮或 Tab 切换
+- 
+下方：26 个字母 A-Z 的网格按钮
+- 
+选择后跳转到单词列表页，例如选「动词」+「A」跳转到 /words/verb/a
+2. 单词列表页（主界面）
+- 
+路由：/words/:partOfSpeech/:letter
+- 
+展示当前词性 + 首字母下的所有单词
+- 
+每个单词不显示中文释义，只显示：
+- 
+单词本身
+- 
+常用搭配列表（只显示英文部分）
+- 
+介词短语列表（只显示英文部分）
+- 
+用户通过看搭配和介词短语来回忆中文意思，达到复习效果
+- 
+点击某个单词跳转到详情页 /words/:partOfSpeech/:letter/:id
+3. 单词详情页
+- 
+路由：/words/:partOfSpeech/:letter/:id
+- 
+展示完整单词信息：
+- 
+词性、词源、中文释义
+- 
+常用搭配（英文 + 中文释义，中文默认折叠）
+- 
+介词短语（英文 + 中文释义，中文默认折叠）
+- 
+例句（英文 + 中文翻译，中文默认折叠）
+- 
+中文部分默认用 <details> 或点击展开的方式折叠
+- 
+底部有「返回」按钮，回到之前的单词列表页
+数据
+- 
+先 mock 至少 15-20 个单词数据（动词和名词各一些，覆盖 a、b、c 开头），放在 src/data/words.ts 中
+- 
+用 Pinia 或 composable 管理数据
+样式要求
+- 
+卡片式设计，柔和背景色
+- 
+单词列表页每个单词一个卡片，搭配和短语用小字号灰色展示
+- 
+单词详情页排版清晰，中英文分开展示
+- 
+移动端优先，自适应布局
+请帮我生成完整的代码，包括所有组件、路由、数据、类型定义。直接在现有项目上修改。
